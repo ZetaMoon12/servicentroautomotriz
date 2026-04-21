@@ -1,0 +1,47 @@
+---
+/**
+ * @file src/pages/index.astro
+ * @description Home page — assembles all sections in conversion-optimized order:
+ *
+ *   1. Hero          → Immediate CTA (WhatsApp + Phone)
+ *   2. Services      → Polymorphic service grid
+ *   3. Coverage      → Geographic reach + response times
+ *   4. Trust         → Stats + testimonials + insurer logos
+ *   5. ContactForm   → Scheduled quote form
+ *
+ * Data fetching: All section data is fetched here in the frontmatter (SSG build time).
+ * Sections receive pre-fetched data as props — they contain NO data-fetching logic.
+ */
+
+import MainLayout   from '@layouts/MainLayout.astro';
+import Hero         from '@components/sections/Hero.astro';
+import Services     from '@components/sections/Services.astro';
+import Coverage     from '@components/sections/Coverage.astro';
+import Trust        from '@components/sections/Trust.astro';
+import ContactForm  from '@components/sections/ContactForm.astro';
+
+import { getRepository } from '@services/index';
+
+// ─── Data Layer (single entry point per page) ────────────────────────────────
+const repo         = getRepository();
+const [services, testimonials, coverageZones] = await Promise.all([
+  repo.getServices(),
+  repo.getTestimonials(),
+  repo.getCoverageZones(),
+]);
+
+const PHONE     = import.meta.env.PUBLIC_PHONE;
+const WHATSAPP  = import.meta.env.PUBLIC_WHATSAPP;
+---
+
+<MainLayout
+  title="Grúas 24 Horas en Bogotá — Servicio a Domicilio"
+  description="Servicio de grúas 24/7 en Bogotá y Sabana. Llegamos en menos de 30 minutos. Vehículos livianos, maquinaria pesada, motos y rescate en carretera. Llama ya: 3124271563."
+  canonicalPath="/"
+>
+  <Hero    phone={PHONE} whatsapp={WHATSAPP} />
+  <Services services={services} />
+  <Coverage zones={coverageZones} />
+  <Trust    testimonials={testimonials} />
+  <ContactForm />
+</MainLayout>

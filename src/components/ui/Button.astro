@@ -1,0 +1,92 @@
+---
+/**
+ * @file src/components/ui/Button.astro
+ * @description Reusable button/link component with multiple visual variants.
+ *              All CTAs across the site should use this component for consistency.
+ */
+
+interface Props {
+  /** Link destination (renders as <a> if provided, <button> otherwise) */
+  href?: string;
+  /** Visual style variant */
+  variant?: 'primary' | 'accent' | 'whatsapp' | 'emergency' | 'outline' | 'ghost';
+  /** Size preset */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** Open link in new tab */
+  external?: boolean;
+  /** Additional CSS classes */
+  class?: string;
+  /** Button type (only applies when href is not set) */
+  type?: 'button' | 'submit' | 'reset';
+  /** Unique identifier for accessibility and browser testing */
+  id?: string;
+  /** Aria label for icon-only buttons */
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  variant   = 'primary',
+  size      = 'md',
+  external  = false,
+  class: extraClass = '',
+  type     = 'button',
+  id,
+  ariaLabel,
+} = Astro.props;
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-base',
+  lg: 'px-8 py-4 text-lg',
+  xl: 'px-10 py-5 text-xl',
+};
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  primary:   'bg-primary-600 hover:bg-primary-500 text-white shadow-lg hover:shadow-primary-500/30',
+  accent:    'bg-accent-500 hover:bg-accent-400 text-white shadow-lg hover:shadow-accent-500/40',
+  whatsapp:  'text-white shadow-lg hover:shadow-green-500/40 hover:opacity-90',
+  emergency: 'bg-emergency-600 hover:bg-emergency-500 text-white shadow-lg hover:shadow-red-500/40 animate-pulse',
+  outline:   'border-2 border-primary-400 text-primary-300 hover:bg-primary-400/10',
+  ghost:     'text-slate-300 hover:text-white hover:bg-white/10',
+};
+
+const whatsappStyle = variant === 'whatsapp'
+  ? 'background-color: var(--color-whatsapp);'
+  : '';
+
+const classes = [
+  'btn-base',
+  sizeClasses[size],
+  variantClasses[variant],
+  'hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150',
+  extraClass,
+].join(' ');
+
+const externalAttrs = external
+  ? { target: '_blank', rel: 'noopener noreferrer' }
+  : {};
+---
+
+{href ? (
+  <a
+    id={id}
+    href={href}
+    class={classes}
+    style={whatsappStyle}
+    aria-label={ariaLabel}
+    {...externalAttrs}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    class={classes}
+    style={whatsappStyle}
+    aria-label={ariaLabel}
+  >
+    <slot />
+  </button>
+)}

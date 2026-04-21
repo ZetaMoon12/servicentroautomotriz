@@ -1,0 +1,87 @@
+---
+/**
+ * @file src/components/ui/TestimonialCard.astro
+ * @description Customer testimonial card with star rating and service type badge.
+ */
+
+import type { ITestimonial } from '@models/types';
+
+interface Props {
+  testimonial: ITestimonial;
+}
+
+const { testimonial } = Astro.props;
+
+const serviceLabels: Record<string, string> = {
+  'light-vehicle':   'Vehículo Liviano',
+  'heavy-machinery': 'Maquinaria Pesada',
+  'motorcycle':      'Moto',
+  'road-rescue':     'Rescate',
+};
+
+const serviceLabel = serviceLabels[testimonial.serviceType] ?? 'Servicio';
+
+// Generate initials for avatar
+const initials = testimonial.customerName
+  .split(' ')
+  .slice(0, 2)
+  .map(n => n[0])
+  .join('')
+  .toUpperCase();
+
+// Avatar color based on id
+const avatarColors = [
+  '#1232cc', '#b45309', '#166534', '#991b1b', '#6d28d9'
+];
+const avatarColor = avatarColors[testimonial.id % avatarColors.length];
+---
+
+<article
+  class="glass-card rounded-2xl p-6 flex flex-col gap-4 h-full"
+  aria-label={`Testimonio de ${testimonial.customerName}`}
+>
+  <!-- Stars -->
+  <div class="flex items-center gap-1" role="img" aria-label={`Calificación: ${testimonial.rating} de 5 estrellas`}>
+    {Array.from({ length: 5 }).map((_, i) => (
+      <svg
+        class={`w-4 h-4 ${i < testimonial.rating ? 'text-amber-400' : 'text-slate-600'}`}
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" />
+      </svg>
+    ))}
+  </div>
+
+  <!-- Quote text -->
+  <blockquote class="flex-1">
+    <p class="text-slate-300 text-sm leading-relaxed italic">
+      "{testimonial.text}"
+    </p>
+  </blockquote>
+
+  <!-- Footer: Avatar + Name + Service Badge -->
+  <footer class="flex items-center justify-between gap-3 pt-3" style="border-top: 1px solid rgba(255,255,255,0.08);">
+    <div class="flex items-center gap-3">
+      <!-- Avatar circle with initials -->
+      <div
+        class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
+        style={`background: ${avatarColor};`}
+        aria-hidden="true"
+      >
+        {initials}
+      </div>
+      <div class="leading-tight">
+        <p class="text-sm font-semibold text-white">{testimonial.customerName}</p>
+        <p class="text-xs text-slate-400">{testimonial.customerLocation}</p>
+      </div>
+    </div>
+
+    <!-- Service type badge -->
+    <span class="px-2.5 py-1 rounded-full text-xs font-medium text-slate-300 shrink-0" style="background: rgba(255,255,255,0.08);">
+      {serviceLabel}
+    </span>
+  </footer>
+</article>

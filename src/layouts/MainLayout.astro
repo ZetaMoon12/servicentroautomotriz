@@ -1,0 +1,142 @@
+---
+/**
+ * @file src/layouts/MainLayout.astro
+ * @description Root layout for all pages. Handles SEO, structured data, fonts,
+ *              global styles, persistent navigation, and footer.
+ */
+
+import Navbar          from '@components/ui/Navbar.astro';
+import Footer          from '@components/ui/Footer.astro';
+import FloatingWhatsApp from '@components/ui/FloatingWhatsApp.astro';
+import '@styles/global.css';
+
+interface Props {
+  /** Page title — appended with site name */
+  title: string;
+  /** Meta description for SEO (recommended 120–160 chars) */
+  description: string;
+  /** Canonical URL path (e.g. "/servicios/grua-liviana") */
+  canonicalPath?: string;
+  /** Open Graph image URL */
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '',
+  ogImage = '/og-default.jpg',
+} = Astro.props;
+
+const SITE_NAME    = 'Servicentro Automotriz — Grúas 24 Horas Bogotá';
+const SITE_URL     = import.meta.env.PUBLIC_SITE_URL ?? 'https://servicentroautomotriz.com';
+const PHONE        = import.meta.env.PUBLIC_PHONE;
+const WHATSAPP     = import.meta.env.PUBLIC_WHATSAPP;
+const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+const pageTitle    = `${title} | ${SITE_NAME}`;
+
+// Schema.org LocalBusiness structured data
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": SITE_URL,
+  "name": SITE_NAME,
+  "description": description,
+  "url": SITE_URL,
+  "telephone": `+57${PHONE}`,
+  "openingHours": "Mo-Su 00:00-23:59",
+  "priceRange": "$$",
+  "areaServed": {
+    "@type": "City",
+    "name": "Bogotá D.C."
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bogotá",
+    "addressRegion": "Cundinamarca",
+    "addressCountry": "CO"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios de Grúas",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúa para Vehículos Livianos" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúa para Maquinaria Pesada" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúa para Motocicletas" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rescate en Carretera" } }
+    ]
+  }
+};
+---
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Primary SEO -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content={canonicalUrl} />
+    <meta property="og:title"       content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image"       content={`${SITE_URL}${ogImage}`} />
+    <meta property="og:locale"      content="es_CO" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image"       content={`${SITE_URL}${ogImage}`} />
+
+    <!-- PWA / Mobile -->
+    <meta name="theme-color" content="#0f1854" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    <!-- Sticky Navigation -->
+    <Navbar phone={PHONE} whatsapp={WHATSAPP} />
+
+    <!-- Page Content -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <Footer phone={PHONE} whatsapp={WHATSAPP} />
+
+    <!-- Persistent WhatsApp FAB -->
+    <FloatingWhatsApp whatsapp={WHATSAPP} />
+
+    <!-- Scroll animation observer -->
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              // Only animate once
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      );
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+---
+/**
+ * @file src/components/ui/Input.astro
+ * @description Styled form input and textarea/select with floating label.
+ *              Used in the contact form and any future forms.
+ */
+
+interface Props {
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  name: string;
+  id: string;
+  label: string;
+  placeholder?: string;
+  required?: boolean;
+  options?: { value: string; label: string }[];
+  class?: string;
+}
+
+const {
+  type = 'text',
+  name,
+  id,
+  label,
+  placeholder = '',
+  required = false,
+  options = [],
+  class: extraClass = '',
+} = Astro.props;
+
+const baseInputClass = `
+  w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3
+  text-slate-100 placeholder-slate-500
+  focus:outline-none focus:border-primary-400 focus:bg-white/10
+  transition-all duration-200
+  hover:border-white/20
+`;
+---
+
+<div class={`flex flex-col gap-1.5 ${extraClass}`}>
+  <label
+    for={id}
+    class="text-sm font-medium text-slate-300"
+  >
+    {label}
+    {required && <span class="text-accent-400 ml-0.5" aria-hidden="true">*</span>}
+  </label>
+
+  {type === 'textarea' ? (
+    <textarea
+      id={id}
+      name={name}
+      rows={4}
+      required={required}
+      placeholder={placeholder}
+      class={baseInputClass + ' resize-none'}
+    ></textarea>
+  ) : type === 'select' ? (
+    <select
+      id={id}
+      name={name}
+      required={required}
+      class={baseInputClass + ' cursor-pointer'}
+    >
+      <option value="" disabled selected class="bg-slate-800 text-slate-400">
+        {placeholder || `Seleccione ${label.toLowerCase()}`}
+      </option>
+      {options.map(opt => (
+        <option value={opt.value} class="bg-slate-800">
+          {opt.label}
+        </option>
+      ))}
+    </select>
+  ) : (
+    <input
+      type={type}
+      id={id}
+      name={name}
+      required={required}
+      placeholder={placeholder}
+      class={baseInputClass}
+      autocomplete={type === 'tel' ? 'tel' : type === 'email' ? 'email' : 'off'}
+    />
+  )}
+</div>
