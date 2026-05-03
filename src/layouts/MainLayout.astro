@@ -2,18 +2,19 @@
 /**
  * @file src/layouts/MainLayout.astro
  * @description Root layout for all pages. Handles SEO, structured data, fonts,
- *              global styles, persistent navigation, and footer.
+ *              global styles, persistent navigation, footer, and mobile sticky bar.
  */
 
 import Navbar          from '@components/ui/Navbar.astro';
 import Footer          from '@components/ui/Footer.astro';
 import FloatingWhatsApp from '@components/ui/FloatingWhatsApp.astro';
+import MobileStickyBar  from '@components/ui/MobileStickyBar.astro';
 import '@styles/global.css';
 
 interface Props {
-  /** Page title — appended with site name */
+  /** Page title — appended with site name (max ~60 chars total) */
   title: string;
-  /** Meta description for SEO (recommended 120–160 chars) */
+  /** Meta description for SEO (recommended 120–155 chars) */
   description: string;
   /** Canonical URL path (e.g. "/servicios/grua-liviana") */
   canonicalPath?: string;
@@ -28,10 +29,12 @@ const {
   ogImage = '/og-default.jpg',
 } = Astro.props;
 
-const SITE_NAME    = 'Servicentro Automotriz — Grúas 24 Horas Bogotá';
-const SITE_URL     = import.meta.env.PUBLIC_SITE_URL ?? 'https://servicentroautomotriz.com';
+const SITE_NAME    = 'Grúas a Nivel Nacional';
+const SITE_URL     = import.meta.env.PUBLIC_SITE_URL ?? 'https://gruasanivelnacional.com.co';
 const PHONE        = import.meta.env.PUBLIC_PHONE;
 const WHATSAPP     = import.meta.env.PUBLIC_WHATSAPP;
+const EMAIL        = import.meta.env.PUBLIC_EMAIL ?? 'info@gruasanivelnacional.com.co';
+const GA_ID        = import.meta.env.PUBLIC_GA_ID ?? '';
 const canonicalUrl = `${SITE_URL}${canonicalPath}`;
 const pageTitle    = `${title} | ${SITE_NAME}`;
 
@@ -44,6 +47,7 @@ const structuredData = {
   "description": description,
   "url": SITE_URL,
   "telephone": `+57${PHONE}`,
+  "email": EMAIL,
   "openingHours": "Mo-Su 00:00-23:59",
   "priceRange": "$$",
   "areaServed": {
@@ -61,9 +65,10 @@ const structuredData = {
     "name": "Servicios de Grúas",
     "itemListElement": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúa para Vehículos Livianos" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúa para Maquinaria Pesada" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúas para Maquinaria Pesada" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúa para Motocicletas" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rescate en Carretera" } }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rescate en Carretera" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Grúas Pluma" } }
     ]
   }
 };
@@ -75,6 +80,10 @@ const structuredData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow" />
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <!-- Primary SEO -->
     <title>{pageTitle}</title>
@@ -96,12 +105,37 @@ const structuredData = {
     <meta name="twitter:image"       content={`${SITE_URL}${ogImage}`} />
 
     <!-- PWA / Mobile -->
-    <meta name="theme-color" content="#0f1854" />
+    <meta name="theme-color" content="#09090b" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Theme: Anti-flash script — runs synchronously before first paint -->
+    <script is:inline>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Google Ads Tag (gtag.js) -->
+    {GA_ID && (
+      <Fragment>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+        <script define:vars={{ GA_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', GA_ID);
+        </script>
+      </Fragment>
+    )}
   </head>
 
   <body class="min-h-screen flex flex-col">
@@ -118,6 +152,9 @@ const structuredData = {
 
     <!-- Persistent WhatsApp FAB -->
     <FloatingWhatsApp whatsapp={WHATSAPP} />
+
+    <!-- Mobile Sticky Call/WhatsApp Bar -->
+    <MobileStickyBar phone={PHONE} whatsapp={WHATSAPP} />
 
     <!-- Scroll animation observer -->
     <script>

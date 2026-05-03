@@ -18,6 +18,7 @@ export { LightVehicleService }   from './LightVehicleService';
 export { HeavyMachineryService } from './HeavyMachineryService';
 export { MotorcycleService }     from './MotorcycleService';
 export { RoadRescueService }     from './RoadRescueService';
+export { BoomCraneService }      from './BoomCraneService';
 
 // ─── Factory ─────────────────────────────────────────────────────────────────
 export { ServiceFactory } from './ServiceFactory';

@@ -3,11 +3,12 @@
  * @file src/pages/index.astro
  * @description Home page — assembles all sections in conversion-optimized order:
  *
- *   1. Hero          → Immediate CTA (WhatsApp + Phone)
- *   2. Services      → Polymorphic service grid
+ *   1. Hero          → Immediate CTA (WhatsApp + Phone) with panic button
+ *   2. Services      → 5 polymorphic service cards (including Grúas Pluma)
  *   3. Coverage      → Geographic reach + response times
  *   4. Trust         → Stats + testimonials + insurer logos
- *   5. ContactForm   → Scheduled quote form
+ *   5. Gallery       → Real photos of services performed
+ *   6. ContactForm   → Scheduled quote form
  *
  * Data fetching: All section data is fetched here in the frontmatter (SSG build time).
  * Sections receive pre-fetched data as props — they contain NO data-fetching logic.
@@ -18,6 +19,7 @@ import Hero         from '@components/sections/Hero.astro';
 import Services     from '@components/sections/Services.astro';
 import Coverage     from '@components/sections/Coverage.astro';
 import Trust        from '@components/sections/Trust.astro';
+import Gallery      from '@components/sections/Gallery.astro';
 import ContactForm  from '@components/sections/ContactForm.astro';
 
 import { getRepository } from '@services/index';
@@ -35,13 +37,14 @@ const WHATSAPP  = import.meta.env.PUBLIC_WHATSAPP;
 ---
 
 <MainLayout
-  title="Grúas 24 Horas en Bogotá — Servicio a Domicilio"
-  description="Servicio de grúas 24/7 en Bogotá y Sabana. Llegamos en menos de 30 minutos. Vehículos livianos, maquinaria pesada, motos y rescate en carretera. Llama ya: 3124271563."
+  title="Grúas 24 Horas en Bogotá"
+  description="Servicio de grúas 24/7 en Bogotá y Colombia. Llegamos en menos de 30 min. Vehículos, maquinaria, motos y grúas pluma. Llama: 312 290 2162."
   canonicalPath="/"
 >
   <Hero    phone={PHONE} whatsapp={WHATSAPP} />
   <Services services={services} />
   <Coverage zones={coverageZones} />
   <Trust    testimonials={testimonials} />
+  <Gallery />
   <ContactForm />
 </MainLayout>

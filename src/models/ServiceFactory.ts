@@ -16,6 +16,7 @@ import { LightVehicleService }  from './LightVehicleService';
 import { HeavyMachineryService } from './HeavyMachineryService';
 import { MotorcycleService }    from './MotorcycleService';
 import { RoadRescueService }    from './RoadRescueService';
+import { BoomCraneService }     from './BoomCraneService';
 
 /** Helper to strip HTML tags returned by WordPress rendered fields */
 const stripHtml = (html: string): string =>
@@ -47,6 +48,7 @@ export class ServiceFactory {
       case 'heavy-machinery':  return new HeavyMachineryService(params);
       case 'motorcycle':       return new MotorcycleService(params);
       case 'road-rescue':      return new RoadRescueService(params);
+      case 'boom-crane':       return new BoomCraneService(params);
       default:
         // TypeScript exhaustive check — if a new type is added without a case, this will error
         const _exhaustive: never = type;

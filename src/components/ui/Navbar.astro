@@ -1,10 +1,14 @@
 ---
 /**
  * @file src/components/ui/Navbar.astro
- * @description Responsive sticky navigation bar. Shows brand logo on the left,
+ * @description Responsive sticky navigation bar. Shows real logo on the left,
  *              nav links in the center, and emergency CTA on the right.
  *              Collapses to hamburger menu on mobile.
  */
+
+import { Image } from 'astro:assets';
+import logoLight from '@assets/images/logo-light.png';
+import logoDark from '@assets/images/logo-dark.png';
 
 interface Props {
   phone: string;
@@ -19,6 +23,7 @@ const navLinks = [
   { href: '/#servicios',  label: 'Servicios'  },
   { href: '/#cobertura',  label: 'Cobertura'  },
   { href: '/#confianza',  label: 'Nosotros'   },
+  { href: '/#galeria',    label: 'Galería'    },
   { href: '/contacto',    label: 'Contacto'   },
 ];
 ---
@@ -26,40 +31,50 @@ const navLinks = [
 <header
   id="main-navbar"
   class="sticky top-0 z-40 w-full transition-all duration-300"
-  style="background: rgba(15,24,84,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08);"
+  style="background: var(--theme-navbar-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--theme-border); box-shadow: var(--theme-shadow);"
 >
   <nav class="container-site flex items-center justify-between h-16 md:h-20" aria-label="Navegación principal">
 
     <!-- Brand Logo -->
-    <a href="/" id="nav-logo" class="flex items-center gap-2.5 group" aria-label="Inicio — Grúas 24 Horas">
-      <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: var(--color-accent-500);">
-        <svg class="w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m16.5 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-        </svg>
-      </div>
-      <div class="leading-tight">
-        <span class="block font-black text-white text-sm" style="font-family: var(--font-display);">GRÚAS 24H</span>
-        <span class="block text-xs" style="color: var(--color-accent-400);">Bogotá & Sabana</span>
-      </div>
+    <a href="/" id="nav-logo" class="flex items-center gap-2.5 group shrink-0" aria-label="Inicio — Grúas a Nivel Nacional">
+      <!-- Dark logo for Light Mode -->
+      <Image
+        src={logoDark}
+        alt="Logo Grúas a Nivel Nacional"
+        width={250}
+        height={50}
+        class="h-10 md:h-12 w-auto object-contain dark:hidden"
+        loading="eager"
+      />
+      <!-- Light logo for Dark Mode -->
+      <Image
+        src={logoLight}
+        alt="Logo Grúas a Nivel Nacional"
+        width={250}
+        height={50}
+        class="h-10 md:h-12 w-auto object-contain hidden dark:block"
+        loading="eager"
+      />
     </a>
 
     <!-- Desktop Navigation -->
-    <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0" role="list">
+    <ul class="hidden lg:flex items-center gap-7 list-none m-0 p-0" role="list">
       {navLinks.map(link => (
         <li>
           <a
             href={link.href}
-            class="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-150 relative group"
+            class="text-sm font-medium transition-colors duration-150 relative group"
+            style="color: var(--theme-text-secondary);"
           >
             {link.label}
-            <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-200" style="background: var(--color-accent-500);"></span>
+            <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-200" style="background: var(--color-accent-400);"></span>
           </a>
         </li>
       ))}
     </ul>
 
-    <!-- Emergency CTA (always visible) -->
-    <div class="flex items-center gap-3">
+    <!-- Emergency CTA + Theme Toggle -->
+    <div class="flex items-center gap-2">
       <a
         id="nav-call-cta"
         href={`tel:+57${phone}`}
@@ -73,10 +88,28 @@ const navLinks = [
         <span class="hidden lg:inline">Llamar ahora</span>
       </a>
 
+      <!-- Theme toggle button -->
+      <button
+        id="theme-toggle"
+        class="theme-toggle-btn"
+        aria-label="Cambiar tema de color"
+        title="Cambiar modo claro / oscuro"
+      >
+        <!-- Sun icon (shown in dark mode → click to go light) -->
+        <svg id="icon-sun" class="w-4 h-4 hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.592-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
+        </svg>
+        <!-- Moon icon (shown in light mode → click to go dark) -->
+        <svg id="icon-moon" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd" />
+        </svg>
+      </button>
+
       <!-- Mobile hamburger -->
       <button
         id="nav-menu-btn"
-        class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-all"
+        class="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg transition-all"
+        style="color: var(--theme-text-secondary);"
         aria-label="Abrir menú"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -94,8 +127,8 @@ const navLinks = [
   <!-- Mobile Menu (hidden by default) -->
   <div
     id="mobile-menu"
-    class="md:hidden hidden border-t pb-4"
-    style="background: rgba(15,24,84,0.97); border-color: rgba(255,255,255,0.08);"
+    class="lg:hidden hidden border-t pb-4"
+    style="background: var(--theme-navbar-bg); backdrop-filter: blur(16px); border-top: 1px solid var(--theme-border);"
     role="navigation"
     aria-label="Menú móvil"
   >
@@ -104,13 +137,14 @@ const navLinks = [
         <li>
           <a
             href={link.href}
-            class="block px-4 py-3 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 font-medium transition-all"
+            class="block px-4 py-3 rounded-lg font-medium transition-all"
+            style="color: var(--theme-text-secondary);"
           >
             {link.label}
           </a>
         </li>
       ))}
-      <li class="mt-3 pt-3" style="border-top: 1px solid rgba(255,255,255,0.08);">
+      <li class="mt-3 pt-3" style="border-top: 1px solid var(--theme-border);">
         <a
           href={`tel:+57${phone}`}
           class="flex items-center gap-3 px-4 py-3 rounded-lg font-bold text-white transition-all"
@@ -127,6 +161,7 @@ const navLinks = [
 </header>
 
 <script>
+  // ─── Mobile menu toggle ─────────────────────────────────────────────────
   const menuBtn  = document.getElementById('nav-menu-btn');
   const menu     = document.getElementById('mobile-menu');
   const iconOpen  = document.getElementById('icon-open');
@@ -140,7 +175,6 @@ const navLinks = [
     menuBtn.setAttribute('aria-expanded', String(!isOpen));
   });
 
-  // Close menu when clicking a nav link
   menu?.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       menu.classList.add('hidden');
@@ -148,5 +182,31 @@ const navLinks = [
       iconClose?.classList.add('hidden');
       menuBtn?.setAttribute('aria-expanded', 'false');
     });
+  });
+
+  // ─── Theme toggle ───────────────────────────────────────────────────────
+  const toggleBtn = document.getElementById('theme-toggle');
+  const iconSun   = document.getElementById('icon-sun');
+  const iconMoon  = document.getElementById('icon-moon');
+  const html      = document.documentElement;
+
+  function updateThemeIcons(isDark: boolean) {
+    iconSun?.classList.toggle('hidden', !isDark);
+    iconMoon?.classList.toggle('hidden', isDark);
+  }
+
+  // Initialize icons based on current theme
+  updateThemeIcons(html.getAttribute('data-theme') === 'dark');
+
+  toggleBtn?.addEventListener('click', () => {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      html.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'light');
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateThemeIcons(!isDark);
   });
 </script>

@@ -21,6 +21,7 @@ const svgPaths: Record<string, string> = {
   'truck': `<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 0V5.625a1.125 1.125 0 00-1.125-1.125H4.125A1.125 1.125 0 003 5.625v9M14.25 9h2.25M15 12h.008v.008H15V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM4.5 18.75h9.75" />`,
   'motorcycle': `<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12h3l1.5-4.5h-9L9 12H5.25A2.25 2.25 0 003 14.25v.75a2.25 2.25 0 002.25 2.25H7.5M15 12v5.25M9 12v5.25m3-5.25v5.25" />`,
   'alert-triangle': `<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />`,
+  'crane': `<path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M6 21V7l6-4v4l6-3v4M6 12h12M6 16h12M9 21V12M15 21V12" />`,
 };
 
 interface Props {
@@ -45,7 +46,7 @@ const svgPath      = svgPaths[iconName] ?? svgPaths['car'];
 ---
 
 <article
-  class={`group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col gap-4 cursor-default bg-gradient-to-br ${style.gradientClasses}`}
+  class={`group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col gap-4 cursor-default h-full bg-gradient-to-br ${style.gradientClasses}`}
   style="box-shadow: var(--shadow-card);"
   aria-label={`Servicio: ${service.title}`}
 >

@@ -24,6 +24,12 @@ interface ImportMetaEnv {
 
   /** Canonical site URL for SEO */
   readonly PUBLIC_SITE_URL: string;
+
+  /** Contact email address */
+  readonly PUBLIC_EMAIL: string;
+
+  /** Google Ads/Analytics tag ID (e.g. AW-10925634362) */
+  readonly PUBLIC_GA_ID: string;
 }
 
 interface ImportMeta {

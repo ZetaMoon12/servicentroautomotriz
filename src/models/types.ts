@@ -14,7 +14,8 @@ export type ServiceType =
   | 'light-vehicle'
   | 'heavy-machinery'
   | 'motorcycle'
-  | 'road-rescue';
+  | 'road-rescue'
+  | 'boom-crane';
 
 /**
  * Visual configuration returned by each VehicleService subclass.

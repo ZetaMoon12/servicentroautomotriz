@@ -19,20 +19,20 @@ const { services } = Astro.props;
   id="servicios"
   class="py-20 md:py-28"
   aria-labelledby="services-heading"
-  style="background: linear-gradient(180deg, var(--color-surface-950) 0%, rgba(18,50,204,0.05) 50%, var(--color-surface-950) 100%);"
+  style="background: var(--theme-bg-base);"
 >
   <div class="container-site">
 
     <!-- Section header -->
     <div class="text-center mb-14 animate-on-scroll">
-      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-4" style="background: rgba(245,158,11,0.12); color: var(--color-accent-400); border: 1px solid rgba(245,158,11,0.2);">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-4" style="background: rgba(245,158,11,0.12); color: var(--color-accent-600); border: 1px solid rgba(245,158,11,0.25);">
         Nuestros Servicios
       </span>
-      <h2 id="services-heading" class="section-title text-white mb-4">
+      <h2 id="services-heading" class="section-title mb-4" style="color: var(--theme-text-primary);">
         Todo tipo de {' '}
         <span class="text-gradient-accent">vehículos cubiertos</span>
       </h2>
-      <p class="text-slate-400 max-w-xl mx-auto text-base md:text-lg leading-relaxed">
+      <p class="max-w-xl mx-auto text-base md:text-lg leading-relaxed" style="color: var(--theme-text-secondary);">
         Desde autos hasta maquinaria pesada. Contamos con el equipo y la experiencia
         para cualquier situación en vía.
       </p>
@@ -40,13 +40,13 @@ const { services } = Astro.props;
 
     <!-- Services grid (polymorphic rendering) -->
     <div
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+      class="flex flex-wrap justify-center gap-6"
       role="list"
       aria-label="Lista de servicios de grúas"
     >
       {services.map((service, index) => (
         <div
-          class="animate-on-scroll"
+          class="animate-on-scroll w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] h-full"
           role="listitem"
           style={`animation-delay: ${index * 0.1}s;`}
         >
@@ -58,14 +58,14 @@ const { services } = Astro.props;
 
     <!-- Bottom CTA -->
     <div class="text-center mt-12 animate-on-scroll">
-      <p class="text-slate-400 text-sm mb-4">
-        ¿No encuentras tu tipo de vehículo? <strong class="text-white">Contáctanos</strong> — ¡tenemos solución para todo!
+      <p class="text-sm mb-4" style="color: var(--theme-text-muted);">
+        ¿No encuentras tu tipo de vehículo? <strong style="color: var(--theme-text-primary);">Contáctanos</strong> — ¡tenemos solución para todo!
       </p>
       <a
         id="services-contact-cta"
         href="/contacto"
-        class="btn-base px-6 py-3 text-sm border-2 text-slate-300 hover:text-white hover:bg-white/5"
-        style="border-color: rgba(255,255,255,0.15);"
+        class="btn-base px-6 py-3 text-sm border-2 font-semibold hover:scale-105 transition-all"
+        style="border-color: var(--theme-border-strong); color: var(--theme-text-secondary); background: var(--theme-card-bg);"
       >
         Solicitar cotización personalizada
         <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
