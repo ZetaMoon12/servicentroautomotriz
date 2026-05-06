@@ -11,7 +11,7 @@ Este proyecto está construido con un stack moderno y orientado al máximo rendi
 *   **Tailwind CSS (v4)**: Utilizado para todo el styling a través del plugin oficial de Vite (`@tailwindcss/vite`). No existe archivo `tailwind.config.js`, la configuración usa la directiva `@theme` en `src/styles/global.css`.
 *   **WordPress Headless (REST API)**: El contenido dinámico (servicios, testimonios, zonas de cobertura) se administra desde WordPress y se consume vía API REST.
 
-## 🏗️ Arquitectura del Software
+## 🏗️ Arquitectura del Software,,
 
 El proyecto no es un simple "ensamblado de componentes". Implementa patrones de diseño de la **Programación Orientada a Objetos (OOP)** adaptados al entorno funcional de Astro.
 
