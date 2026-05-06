@@ -31,6 +31,7 @@ const SERVICES: VehicleService[] = [
       pickup o van sin ningún daño a la carrocería. Nuestros operadores son profesionales
       certificados con años de experiencia en el manejo cuidadoso de vehículos.`,
     priceFrom: 150000,
+    imageUrl: '/images/services/vehiculos-livianos.png',
   }),
   new HeavyMachineryService({
     id: 2,
@@ -43,6 +44,7 @@ const SERVICES: VehicleService[] = [
       Nuestro equipo de alto tonelaje puede mover retroexcavadoras, bulldozers, tractores
       y cualquier maquinaria industrial que necesite trasladar de forma segura.`,
     priceFrom: null,
+    imageUrl: '/images/services/maquinaria-pesada.png',
   }),
   new MotorcycleService({
     id: 3,
@@ -55,6 +57,7 @@ const SERVICES: VehicleService[] = [
       bicicletas eléctricas en toda Bogotá y municipios cercanos. Servicio rápido
       con tiempos de respuesta menores a 30 minutos.`,
     priceFrom: 80000,
+    imageUrl: '/images/services/motocicletas.png',
   }),
   new RoadRescueService({
     id: 4,
@@ -66,6 +69,7 @@ const SERVICES: VehicleService[] = [
       los involucrados y trasladamos el vehículo al taller más cercano o al de su preferencia.
       Cubrimos las principales vías de acceso a Bogotá y las carreteras departamentales.`,
     priceFrom: null,
+    imageUrl: '/images/services/rescate-carretera.png',
   }),
   new BoomCraneService({
     id: 5,
@@ -78,6 +82,7 @@ const SERVICES: VehicleService[] = [
       necesidad. Personal certificado para trabajo en alturas y manejo de cargas suspendidas.
       Disponible para Bogotá y todo el territorio nacional.`,
     priceFrom: null,
+    imageUrl: '/images/services/gruas-pluma.png',
   }),
 ];
 
@@ -92,6 +97,14 @@ const TESTIMONIALS: ITestimonial[] = [
   },
   {
     id: 2,
+    customerName: 'Juan Pablo Giraldo',
+    customerLocation: 'Medellín, Antioquia',
+    rating: 5,
+    text: 'Me quedé varado bajando Las Palmas en la madrugada. En menos de 20 minutos ya tenía el rescate ahí. Servicio ágil y seguro, se nota que están a nivel nacional.',
+    serviceType: 'road-rescue',
+  },
+  {
+    id: 3,
     customerName: 'María Fernanda López',
     customerLocation: 'Chía, Cundinamarca',
     rating: 5,
@@ -99,7 +112,15 @@ const TESTIMONIALS: ITestimonial[] = [
     serviceType: 'road-rescue',
   },
   {
-    id: 3,
+    id: 4,
+    customerName: 'Logística del Valle',
+    customerLocation: 'Cali, Valle del Cauca',
+    rating: 5,
+    text: 'Transportaron nuestra retroexcavadora desde Cali hasta Buenaventura sin contratiempos. Excelente maniobrabilidad de los operadores y atención oportuna.',
+    serviceType: 'heavy-machinery',
+  },
+  {
+    id: 5,
     customerName: 'Andrés Martínez',
     customerLocation: 'Usaquén, Bogotá',
     rating: 5,
@@ -107,26 +128,42 @@ const TESTIMONIALS: ITestimonial[] = [
     serviceType: 'motorcycle',
   },
   {
-    id: 4,
+    id: 6,
+    customerName: 'Constructora del Norte',
+    customerLocation: 'Barranquilla, Atlántico',
+    rating: 5,
+    text: 'Necesitábamos izar material a un quinto piso de forma urgente. La grúa pluma llegó puntual y el operador maniobró de forma experta a pesar de la brisa constante.',
+    serviceType: 'boom-crane',
+  },
+  {
+    id: 7,
     customerName: 'Transportes Bogotá S.A.S',
     customerLocation: 'Puente Aranda, Bogotá',
     rating: 5,
-    text: 'Llevamos más de 2 años usando su servicio para nuestra flota de camiones. Son confiables, rápidos y tienen el equipo necesario para maquinaria pesada. Nuestra empresa de confianza.',
+    text: 'Llevamos más de 2 años usando su servicio para nuestra flota de camiones. Son confiables, rápidos y tienen el equipo necesario para maquinaria pesada.',
     serviceType: 'heavy-machinery',
+  },
+  {
+    id: 8,
+    customerName: 'Camila Osorio',
+    customerLocation: 'Bucaramanga, Santander',
+    rating: 5,
+    text: 'Mi carro presentó una falla de motor vía a San Gil. A pesar de lo lejos que estaba, la grúa llegó rápido y me regresaron hasta el taller. Excelente servicio nacional.',
+    serviceType: 'light-vehicle',
   },
 ];
 
 const COVERAGE_ZONES: ICoverageZone[] = [
-  { id: 1, slug: 'bogota-norte',   name: 'Bogotá Norte',       avgResponseMinutes: 20, isPrimary: true  },
-  { id: 2, slug: 'bogota-sur',     name: 'Bogotá Sur',         avgResponseMinutes: 25, isPrimary: true  },
-  { id: 3, slug: 'bogota-centro',  name: 'Centro de Bogotá',   avgResponseMinutes: 15, isPrimary: true  },
-  { id: 4, slug: 'chia',           name: 'Chía',               avgResponseMinutes: 30, isPrimary: false },
-  { id: 5, slug: 'zipaquira',      name: 'Zipaquirá',          avgResponseMinutes: 40, isPrimary: false },
-  { id: 6, slug: 'facatativa',     name: 'Facatativá',         avgResponseMinutes: 45, isPrimary: false },
-  { id: 7, slug: 'soacha',         name: 'Soacha',             avgResponseMinutes: 30, isPrimary: false },
-  { id: 8, slug: 'cota',           name: 'Cota',               avgResponseMinutes: 25, isPrimary: false },
-  { id: 9, slug: 'la-calera',      name: 'La Calera',          avgResponseMinutes: 35, isPrimary: false },
-  { id: 10, slug: 'cajica',        name: 'Cajicá',             avgResponseMinutes: 35, isPrimary: false },
+  { id: 1, slug: 'bogota-dc',      name: 'Bogotá D.C.',        avgResponseMinutes: 15, isPrimary: true  },
+  { id: 2, slug: 'medellin',       name: 'Medellín',           avgResponseMinutes: 20, isPrimary: true  },
+  { id: 3, slug: 'cali',           name: 'Cali',               avgResponseMinutes: 25, isPrimary: true  },
+  { id: 4, slug: 'barranquilla',   name: 'Barranquilla',       avgResponseMinutes: 30, isPrimary: false },
+  { id: 5, slug: 'bucaramanga',    name: 'Bucaramanga',        avgResponseMinutes: 35, isPrimary: false },
+  { id: 6, slug: 'cartagena',      name: 'Cartagena',          avgResponseMinutes: 40, isPrimary: false },
+  { id: 7, slug: 'pereira',        name: 'Pereira',            avgResponseMinutes: 30, isPrimary: false },
+  { id: 8, slug: 'cucuta',         name: 'Cúcuta',             avgResponseMinutes: 35, isPrimary: false },
+  { id: 9, slug: 'villavicencio',  name: 'Villavicencio',      avgResponseMinutes: 45, isPrimary: false },
+  { id: 10, slug: 'santa-marta',   name: 'Santa Marta',        avgResponseMinutes: 40, isPrimary: false },
 ];
 
 // ─── Repository Implementation ───────────────────────────────────────────────

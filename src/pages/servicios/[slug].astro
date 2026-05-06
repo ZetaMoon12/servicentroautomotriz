@@ -46,27 +46,41 @@ const waHref       = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${waM
   description={service.excerpt}
   canonicalPath={`/servicios/${service.slug}`}
 >
-  <!-- Breadcrumb -->
-  <nav class="container-site pt-6 pb-0" aria-label="Ruta de navegación">
-    <ol class="flex items-center gap-2 text-xs text-slate-500 list-none m-0 p-0">
-      <li><a href="/" class="hover:text-slate-300 transition-colors">Inicio</a></li>
-      <li aria-hidden="true">›</li>
-      <li><a href="/#servicios" class="hover:text-slate-300 transition-colors">Servicios</a></li>
-      <li aria-hidden="true">›</li>
-      <li class="text-slate-300" aria-current="page">{service.title}</li>
-    </ol>
-  </nav>
-
   <!-- Service hero -->
   <section
-    class={`relative py-20 md:py-28 overflow-hidden bg-gradient-to-br ${style.gradientClasses}`}
+    class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden"
     aria-labelledby="service-heading"
   >
+    <!-- Background Image or Fallback Gradient -->
+    {service.imageUrl ? (
+      <img
+        src={service.imageUrl}
+        alt={service.imageAlt}
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+    ) : (
+      <div class={`absolute inset-0 bg-gradient-to-br ${style.gradientClasses}`}></div>
+    )}
+
+    <!-- Dark Overlay for Readability -->
+    <div class="absolute inset-0 pointer-events-none" style="background: rgba(0, 0, 0, 0.65);" aria-hidden="true"></div>
+
     <div class="absolute inset-0 pointer-events-none opacity-10" aria-hidden="true"
       style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 48px 48px;"
     ></div>
 
     <div class="container-site relative z-10 max-w-3xl">
+      <!-- Breadcrumb -->
+      <nav aria-label="Ruta de navegación" class="mb-8">
+        <ol class="flex items-center gap-2 text-sm text-white/60 list-none m-0 p-0">
+          <li><a href="/" class="hover:text-white transition-colors">Inicio</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href="/#servicios" class="hover:text-white transition-colors">Servicios</a></li>
+          <li aria-hidden="true">›</li>
+          <li class="text-white/90 font-medium" aria-current="page">{service.title}</li>
+        </ol>
+      </nav>
+
       <!-- Type badge -->
       <span class={`inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-6 ${style.badgeClass}`}>
         {style.badgeLabel}
@@ -116,12 +130,12 @@ const waHref       = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${waM
 
         <!-- Main content -->
         <div class="lg:col-span-2">
-          <h2 class="text-xl font-bold text-white mb-6">Descripción del servicio</h2>
-          <div class="prose prose-invert max-w-none text-slate-300 leading-relaxed mb-10">
+          <h2 class="text-xl font-bold text-slate-900 mb-6">Descripción del servicio</h2>
+          <div class="prose max-w-none text-slate-600 leading-relaxed mb-10">
             <p>{service.description}</p>
           </div>
 
-          <h2 class="text-xl font-bold text-white mb-4">¿Qué incluye?</h2>
+          <h2 class="text-xl font-bold text-slate-900 mb-4">¿Qué incluye?</h2>
           <ul class="flex flex-col gap-3 list-none m-0 p-0">
             {capabilities.map(cap => (
               <li class="flex items-start gap-3">
@@ -130,7 +144,7 @@ const waHref       = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${waM
                     <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
                   </svg>
                 </span>
-                <span class="text-slate-300">{cap}</span>
+                <span class="text-slate-600">{cap}</span>
               </li>
             ))}
           </ul>
@@ -157,14 +171,13 @@ const waHref       = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${waM
               </a>
               <a
                 href={`tel:+57${PHONE}`}
-                class="btn-base py-3 text-sm font-bold text-slate-300 w-full glass-card border"
-                style="border-color: rgba(255,255,255,0.1);"
+                class="btn-base py-3 text-sm font-bold text-slate-700 w-full bg-white border border-slate-200 hover:bg-slate-50 transition-colors shadow-sm"
               >
                 Llamar ahora
               </a>
             </div>
 
-            <div class="mt-6 pt-6" style="border-top: 1px solid rgba(255,255,255,0.08);">
+            <div class="mt-6 pt-6 border-t border-slate-100">
               <p class="text-xs text-slate-500 text-center">Disponible 24/7 · Respuesta garantizada</p>
             </div>
           </div>

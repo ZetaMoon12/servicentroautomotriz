@@ -6,7 +6,6 @@
  */
 
 import { Image } from 'astro:assets';
-import logoLight from '@assets/images/logo-light.png';
 import logoDark from '@assets/images/logo-dark.png';
 
 interface Props {
@@ -27,21 +26,13 @@ const year   = new Date().getFullYear();
       <!-- Brand Column -->
       <div class="lg:col-span-1">
         <a href="/" class="inline-block mb-4" aria-label="Inicio">
-          <!-- Dark logo for Light Mode -->
+          <!-- Logo para modo claro (único modo activo) -->
           <Image
             src={logoDark}
             alt="Logo Grúas a Nivel Nacional"
             width={220}
             height={44}
-            class="h-10 w-auto object-contain dark:hidden"
-          />
-          <!-- Light logo for Dark Mode -->
-          <Image
-            src={logoLight}
-            alt="Logo Grúas a Nivel Nacional"
-            width={220}
-            height={44}
-            class="h-10 w-auto object-contain hidden dark:block"
+            class="h-10 w-auto object-contain"
           />
         </a>
         <p class="text-sm leading-relaxed mb-4" style="color: var(--theme-text-secondary);">
@@ -66,7 +57,7 @@ const year   = new Date().getFullYear();
             { href: '/servicios/gruas-pluma',             label: 'Grúas Pluma'             },
           ].map(link => (
             <li>
-              <a href={link.href} class="text-sm text-zinc-400 hover:text-white transition-colors">
+              <a href={link.href} class="text-sm transition-colors hover:underline" style="color: var(--theme-text-secondary);">
                 {link.label}
               </a>
             </li>
@@ -86,7 +77,7 @@ const year   = new Date().getFullYear();
             { href: '/contacto',   label: 'Contacto'  },
           ].map(link => (
             <li>
-              <a href={link.href} class="text-sm text-zinc-400 hover:text-white transition-colors">
+              <a href={link.href} class="text-sm transition-colors hover:underline" style="color: var(--theme-text-secondary);">
                 {link.label}
               </a>
             </li>
@@ -101,7 +92,8 @@ const year   = new Date().getFullYear();
           <li>
             <a
               href={`tel:+57${phone}`}
-              class="flex items-center gap-2.5 text-sm text-zinc-400 hover:text-white transition-colors"
+              class="flex items-center gap-2.5 text-sm transition-colors hover:underline"
+              style="color: var(--theme-text-secondary);"
               aria-label={`Llamar al ${phone}`}
             >
               <svg class="w-4 h-4 shrink-0" style="color: var(--color-accent-400);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -115,7 +107,8 @@ const year   = new Date().getFullYear();
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-2.5 text-sm text-zinc-400 hover:text-white transition-colors"
+              class="flex items-center gap-2.5 text-sm transition-colors hover:underline"
+              style="color: var(--theme-text-secondary);"
               aria-label="Chatear por WhatsApp"
             >
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" style="color: var(--color-whatsapp);" aria-hidden="true">
@@ -127,7 +120,8 @@ const year   = new Date().getFullYear();
           <li>
             <a
               href={`mailto:${EMAIL}`}
-              class="flex items-center gap-2.5 text-sm text-zinc-400 hover:text-white transition-colors"
+              class="flex items-center gap-2.5 text-sm transition-colors hover:underline"
+              style="color: var(--theme-text-secondary);"
             >
               <svg class="w-4 h-4 shrink-0" style="color: var(--color-accent-400);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
@@ -136,12 +130,12 @@ const year   = new Date().getFullYear();
               {EMAIL}
             </a>
           </li>
-          <li class="text-sm text-zinc-400">
-            <span class="block font-medium text-zinc-300 mb-0.5">Horario</span>
+          <li class="text-sm" style="color: var(--theme-text-secondary);">
+            <span class="block font-semibold mb-0.5" style="color: var(--theme-text-primary);">Horario</span>
             24 horas · 7 días · 365 días
           </li>
-          <li class="text-sm text-zinc-400">
-            <span class="block font-medium text-zinc-300 mb-0.5">Cobertura</span>
+          <li class="text-sm" style="color: var(--theme-text-secondary);">
+            <span class="block font-semibold mb-0.5" style="color: var(--theme-text-primary);">Cobertura</span>
             Bogotá D.C. y todo Colombia
           </li>
         </ul>
@@ -152,7 +146,7 @@ const year   = new Date().getFullYear();
     <hr class="divider-gradient my-8" />
 
     <!-- Bottom bar -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color: var(--theme-text-muted);">
       <p style="color: var(--theme-text-muted);">© {year} Grúas a Nivel Nacional — Bogotá. Todos los derechos reservados.</p>
       <p style="color: var(--theme-text-muted);">Servicio 24 horas en Bogotá y Colombia</p>
     </div>

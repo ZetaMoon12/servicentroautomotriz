@@ -5,10 +5,11 @@
  *              global styles, persistent navigation, footer, and mobile sticky bar.
  */
 
-import Navbar          from '@components/ui/Navbar.astro';
-import Footer          from '@components/ui/Footer.astro';
+import Navbar           from '@components/ui/Navbar.astro';
+import Footer           from '@components/ui/Footer.astro';
 import FloatingWhatsApp from '@components/ui/FloatingWhatsApp.astro';
 import MobileStickyBar  from '@components/ui/MobileStickyBar.astro';
+import { ClientRouter } from 'astro:transitions';
 import '@styles/global.css';
 
 interface Props {
@@ -105,23 +106,20 @@ const structuredData = {
     <meta name="twitter:image"       content={`${SITE_URL}${ogImage}`} />
 
     <!-- PWA / Mobile -->
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#f8fafc" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-    <!-- Theme: Anti-flash script — runs synchronously before first paint -->
+    <!-- View Transitions (ClientRouter) — seamless SPA-like navigation between pages -->
+    <ClientRouter />
+
+    <!-- Theme: Always light mode — no dark mode -->
     <script is:inline>
-      (function() {
-        var stored = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        if (theme === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      })();
+      // Remove any previously stored dark theme preference
+      localStorage.removeItem('theme');
     </script>
 
     <!-- Google Ads Tag (gtag.js) -->
@@ -157,23 +155,30 @@ const structuredData = {
     <MobileStickyBar phone={PHONE} whatsapp={WHATSAPP} />
 
     <!-- Scroll animation observer -->
+    <!-- astro:page-load fires after every ClientRouter page transition AND on first load,
+         so the observer is always re-registered with the freshly rendered DOM elements. -->
     <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              // Only animate once
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-      );
+      function initScrollObserver() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                // Only animate once
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+        );
 
-      document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        observer.observe(el);
-      });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+          observer.observe(el);
+        });
+      }
+
+      // Re-run after every page transition (ClientRouter) and on initial load
+      document.addEventListener('astro:page-load', initScrollObserver);
     </script>
   </body>
 </html>

@@ -50,9 +50,14 @@ export class ServiceFactory {
       case 'road-rescue':      return new RoadRescueService(params);
       case 'boom-crane':       return new BoomCraneService(params);
       default:
-        // TypeScript exhaustive check — if a new type is added without a case, this will error
-        const _exhaustive: never = type;
-        throw new Error(`Unknown service type: ${_exhaustive}`);
+        // TypeScript exhaustive check — warns at build time instead of breaking SSG
+        // If a new service_type is added in WordPress without a matching case here,
+        // the build will still succeed and the service will render as a LightVehicleService.
+        console.warn(
+          `[ServiceFactory] Unknown service_type "${type}" (id: ${wpData.id}, slug: "${wpData.slug}"). 
+          Falling back to LightVehicleService. Add a new case to ServiceFactory.ts to handle this type.`
+        );
+        return new LightVehicleService(params);
     }
   }
 

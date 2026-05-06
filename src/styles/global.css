@@ -3,9 +3,7 @@
  * @theme defines all design tokens. No tailwind.config.js needed.
  *
  * Theme system:
- *   Default  → Light mode  (clean, professional, high readability for all ages)
- *   Dark mode → via [data-theme="dark"] on <html>
- *   Persisted in localStorage. Respects prefers-color-scheme on first visit.
+ *   Light mode only — clean, professional, high readability for all ages.
  *
  * Palette:
  *   Accent   → Amber/Yellow #FBBF24 (urgency, brand, CTAs)
@@ -20,8 +18,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap');
 @import "tailwindcss";
 
-/* ─── Tailwind Dark Variant (triggered by data-theme="dark" on html) ────────── */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* ─── Light mode only — dark variant disabled ───────────────────────────────── */
 
 @theme {
   /* ─── Typography ──────────────────────────────────────────────────────── */
@@ -106,31 +103,7 @@
   --shadow-glow-red:      0 0 32px -4px rgba(220, 38, 38, 0.3);
 }
 
-/* Dark mode overrides */
-[data-theme="dark"] {
-  --theme-bg-base:        #09090b;
-  --theme-bg-surface:     #111113;
-  --theme-bg-elevated:    #1c1c22;
-  --theme-text-primary:   #fafafa;
-  --theme-text-secondary: #a1a1aa;
-  --theme-text-muted:     #71717a;
-  --theme-border:         rgba(255, 255, 255, 0.06);
-  --theme-border-strong:  rgba(255, 255, 255, 0.12);
-  --theme-navbar-bg:      rgba(9, 9, 11, 0.92);
-  --theme-card-bg:        rgba(255, 255, 255, 0.04);
-  --theme-card-border:    rgba(255, 255, 255, 0.08);
-  --theme-hero-overlay:   rgba(9, 9, 11, 0.78);
-  --theme-divider-left:   transparent;
-  --theme-divider-mid:    rgba(255, 255, 255, 0.10);
-  --theme-divider-accent: var(--color-accent-500);
-  --theme-input-bg:       rgba(255, 255, 255, 0.05);
-  --theme-input-border:   rgba(255, 255, 255, 0.12);
-  --theme-shadow:         0 4px 24px -4px rgba(0, 0, 0, 0.40);
-  --theme-shadow-card:    0 4px 24px -4px rgba(0, 0, 0, 0.40);
-  --shadow-glow-accent:   0 0 40px -4px rgba(251, 191, 36, 0.5);
-  --shadow-glow-green:    0 0 32px -4px rgba(37, 211, 102, 0.5);
-  --shadow-glow-red:      0 0 32px -4px rgba(220, 38, 38, 0.4);
-}
+
 
 /* ─── Keyframe Animations ──────────────────────────────────────────────────── */
 @keyframes fade-up {
@@ -148,6 +121,26 @@
   50%       { transform: translateY(-6px); }
 }
 
+/* Liquid glass shimmer — luz deslizante sobre la superficie */
+@keyframes glass-shimmer {
+  0%   { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(250%)  skewX(-12deg); }
+}
+
+/* Marquee infinite scroll */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 0.625rem)); /* 50% width + half gap (1.25rem / 2) */ }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* ─── Base Styles ───────────────────────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -162,9 +155,7 @@ html {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-html[data-theme="dark"] {
-  color-scheme: dark;
-}
+
 
 body {
   font-family: var(--font-sans);
@@ -177,13 +168,107 @@ body {
 
 /* ─── Custom Utility Classes ────────────────────────────────────────────────── */
 
-/* Glassmorphism card — adapts to both light and dark */
+/* ─── Glassmorphism base — mejorado con highlight especular ─────────────────── */
 .glass-card {
-  background: var(--theme-card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--theme-card-border);
-  box-shadow: var(--theme-shadow-card);
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.80);
+  box-shadow:
+    0 2px 12px -2px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* ─── Liquid Glass — superficie de vidrio con profundidad ───────────────────── */
+/*
+ * El toque clave es el triple box-shadow:
+ *   1. Sombra exterior suave (profundidad)
+ *   2. inset top: highlight especular blanco (borde iluminado del vidrio)
+ *   3. inset bottom: sombra interior sutil (espesor del vidrio)
+ */
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.02);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.02);
+  border: 1px solid rgba(255, 255, 255, 0.80);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* Reflejo de luz deslizante al hacer hover */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.30) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%) skewX(-12deg);
+  pointer-events: none;
+  z-index: 1;
+  transition: none;
+}
+
+.liquid-glass:hover::before {
+  animation: glass-shimmer 0.7s ease-out forwards;
+}
+
+/* Variante para badges y pills pequeños */
+.liquid-glass-badge {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+}
+
+/* Variante para stats — borde ligeramente tintado con el color de acento */
+.liquid-glass-stat {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.60);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.07),
+    0 1px 4px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03),
+    inset 0 0 0 1px rgba(251, 191, 36, 0.08);
+}
+
+/* Highlight de color tenue en la esquina superior del stat card */
+.liquid-glass-stat::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(251, 191, 36, 0.45),
+    transparent
+  );
+  border-radius: 9999px 9999px 0 0;
+  pointer-events: none;
 }
 
 /* Section container with responsive max-width */
@@ -200,6 +285,15 @@ body {
   }
 }
 
+/* Hide scrollbar for carousels */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Gradient text — Accent gold */
 .text-gradient-accent {
   background: linear-gradient(135deg, var(--color-accent-600), var(--color-accent-400));
@@ -211,7 +305,7 @@ body {
 /* Section title */
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 5vw, 3rem);
+  font-size: clamp(1.5rem, 5vw, 3rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -281,26 +375,7 @@ body {
   transform: translateY(0);
 }
 
-/* ─── Theme toggle button ───────────────────────────────────────────────────── */
-.theme-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 9999px;
-  background: var(--theme-card-bg);
-  border: 1px solid var(--theme-card-border);
-  cursor: pointer;
-  transition: all 200ms ease;
-  color: var(--theme-text-secondary);
-}
 
-.theme-toggle-btn:hover {
-  background: var(--theme-bg-elevated);
-  color: var(--theme-text-primary);
-  box-shadow: var(--theme-shadow);
-}
 
 /* ─── Mobile Sticky Bar spacer ──────────────────────────────────────────────── */
 @media (max-width: 768px) {

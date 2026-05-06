@@ -56,8 +56,13 @@ const images = [
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
       {images.map((img, index) => (
         <div
-          class="animate-on-scroll group relative overflow-hidden rounded-xl aspect-square"
+          class="animate-on-scroll group relative overflow-hidden rounded-xl aspect-square cursor-pointer gallery-item"
           style={`animation-delay: ${index * 0.06}s;`}
+          data-src={img.src.src}
+          data-alt={img.alt}
+          tabindex="0"
+          role="button"
+          aria-label={`Ampliar imagen: ${img.alt}`}
         >
           <Image
             src={img.src}
@@ -76,9 +81,111 @@ const images = [
           </div>
           <!-- Border glow on hover -->
           <div class="absolute inset-0 rounded-xl border border-transparent group-hover:border-amber-400/40 transition-all duration-300"></div>
+          <!-- Expand Icon -->
+          <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white drop-shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
         </div>
       ))}
     </div>
 
   </div>
+
+  <!-- Lightbox Modal -->
+  <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 opacity-0 transition-opacity duration-300 backdrop-blur-sm">
+    <!-- Close Button -->
+    <button id="lightbox-close" class="absolute top-4 right-4 md:top-6 md:right-6 text-white/70 hover:text-white bg-black/50 hover:bg-black/80 rounded-full p-2 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400" aria-label="Cerrar imagen">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    
+    <!-- Image Container -->
+    <div class="relative max-w-[90vw] max-h-[90vh] flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-300" />
+      <p id="lightbox-caption" class="text-white/90 text-sm md:text-base mt-4 text-center max-w-2xl px-4 font-medium"></p>
+    </div>
+  </div>
 </section>
+
+<script>
+  // Astro view transitions support
+  document.addEventListener('astro:page-load', () => {
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    if (!lightbox || !lightboxImg || !lightboxCaption || !closeBtn) return;
+
+    const openLightbox = (src: string, alt: string) => {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightboxCaption.textContent = alt;
+      
+      // Remove hidden class, then fade in
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      
+      // Trigger reflow for animation
+      void lightbox.offsetWidth;
+      
+      lightbox.classList.remove('opacity-0');
+      lightboxImg.classList.remove('scale-95');
+      lightboxImg.classList.add('scale-100');
+      
+      // Prevent body scroll
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.add('opacity-0');
+      lightboxImg.classList.remove('scale-100');
+      lightboxImg.classList.add('scale-95');
+      
+      // Wait for fade out to finish before hiding completely
+      setTimeout(() => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }, 300);
+    };
+
+    // Attach click events to all gallery items
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src');
+        const alt = item.getAttribute('data-alt');
+        if (src && alt) openLightbox(src, alt);
+      });
+      
+      // Accessibility: enter key opens lightbox
+      item.addEventListener('keydown', (e) => {
+        const event = e as KeyboardEvent;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          const src = item.getAttribute('data-src');
+          const alt = item.getAttribute('data-alt');
+          if (src && alt) openLightbox(src, alt);
+        }
+      });
+    });
+
+    // Close on button click
+    closeBtn.addEventListener('click', closeLightbox);
+
+    // Close on background click
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  });
+</script>

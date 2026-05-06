@@ -7,7 +7,6 @@
  */
 
 import { Image } from 'astro:assets';
-import logoLight from '@assets/images/logo-light.png';
 import logoDark from '@assets/images/logo-dark.png';
 
 interface Props {
@@ -30,29 +29,20 @@ const navLinks = [
 
 <header
   id="main-navbar"
-  class="sticky top-0 z-40 w-full transition-all duration-300"
-  style="background: var(--theme-navbar-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--theme-border); box-shadow: var(--theme-shadow);"
+  class="sticky top-0 z-40 w-full transition-all duration-500"
+  style="background: rgba(255,255,255,0.72); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.80); box-shadow: 0 2px 20px rgba(0,0,0,0.06), inset 0 -1px 0 rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.95);"
 >
   <nav class="container-site flex items-center justify-between h-16 md:h-20" aria-label="Navegación principal">
 
     <!-- Brand Logo -->
     <a href="/" id="nav-logo" class="flex items-center gap-2.5 group shrink-0" aria-label="Inicio — Grúas a Nivel Nacional">
-      <!-- Dark logo for Light Mode -->
+      <!-- Logo para modo claro (único modo activo) -->
       <Image
         src={logoDark}
         alt="Logo Grúas a Nivel Nacional"
         width={250}
         height={50}
-        class="h-10 md:h-12 w-auto object-contain dark:hidden"
-        loading="eager"
-      />
-      <!-- Light logo for Dark Mode -->
-      <Image
-        src={logoLight}
-        alt="Logo Grúas a Nivel Nacional"
-        width={250}
-        height={50}
-        class="h-10 md:h-12 w-auto object-contain hidden dark:block"
+        class="h-10 md:h-12 w-auto object-contain"
         loading="eager"
       />
     </a>
@@ -87,23 +77,6 @@ const navLinks = [
         </svg>
         <span class="hidden lg:inline">Llamar ahora</span>
       </a>
-
-      <!-- Theme toggle button -->
-      <button
-        id="theme-toggle"
-        class="theme-toggle-btn"
-        aria-label="Cambiar tema de color"
-        title="Cambiar modo claro / oscuro"
-      >
-        <!-- Sun icon (shown in dark mode → click to go light) -->
-        <svg id="icon-sun" class="w-4 h-4 hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.592-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
-        </svg>
-        <!-- Moon icon (shown in light mode → click to go dark) -->
-        <svg id="icon-moon" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd" />
-        </svg>
-      </button>
 
       <!-- Mobile hamburger -->
       <button
@@ -184,29 +157,4 @@ const navLinks = [
     });
   });
 
-  // ─── Theme toggle ───────────────────────────────────────────────────────
-  const toggleBtn = document.getElementById('theme-toggle');
-  const iconSun   = document.getElementById('icon-sun');
-  const iconMoon  = document.getElementById('icon-moon');
-  const html      = document.documentElement;
-
-  function updateThemeIcons(isDark: boolean) {
-    iconSun?.classList.toggle('hidden', !isDark);
-    iconMoon?.classList.toggle('hidden', isDark);
-  }
-
-  // Initialize icons based on current theme
-  updateThemeIcons(html.getAttribute('data-theme') === 'dark');
-
-  toggleBtn?.addEventListener('click', () => {
-    const isDark = html.getAttribute('data-theme') === 'dark';
-    if (isDark) {
-      html.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-    } else {
-      html.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-    }
-    updateThemeIcons(!isDark);
-  });
 </script>
