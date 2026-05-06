@@ -19,11 +19,10 @@
 
 import type { IServiceRepository }  from './IRepository';
 import { MockRepository }           from './MockRepository';
-import { WordPressRepository }      from './WordPressRepository';
 
 /**
- * Factory function that returns the correct repository implementation
- * based on the current environment configuration.
+ * Factory function that returns the correct repository implementation.
+ * Currently hardcoded to use MockRepository as the Headless CMS integration is disabled.
  *
  * Designed for easy testing — you can pass a custom repository instance:
  * @param override - Optional repository instance (useful for unit testing)
@@ -33,8 +32,6 @@ export function getRepository(
 ): IServiceRepository {
   if (override) return override;
 
-  const useMock = import.meta.env.USE_MOCK === 'true';
-  return useMock
-    ? new MockRepository()
-    : new WordPressRepository();
+  // Headless integration disabled, always use MockRepository
+  return new MockRepository();
 }
